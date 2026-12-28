@@ -24,14 +24,14 @@ HISTFILE=~/.zsh_history
 HISTSIZE=10000
 SAVEHIST=10000
 
-# Prompt: user@host folder (branch) [exit code] ❯
+# Prompt: user@host folder (branch) [exit code] >
 autoload -Uz vcs_info
 precmd() { vcs_info }
 zstyle ':vcs_info:*' enable git
 zstyle ':vcs_info:git:*' formats ' (%b)'
 zstyle ':vcs_info:git:*' actionformats ' (%b|%a)'
 setopt prompt_subst
-PROMPT='%F{green}%n%f@%m %F{blue}%~%f%F{magenta}${vcs_info_msg_0_}%f%(?.. %F{red}[%?]%f) %(?.%F{green}.%F{red})❯%f '
+PROMPT='%F{green}%n%f@%m %F{blue}%~%f%F{magenta}${vcs_info_msg_0_}%f%(?.. %F{red}[%?]%f) %(?.%F{green}.%F{red})>%f '
 
 bindkey -e
 source /usr/local/share/zsh-autosuggestions/zsh-autosuggestions.zsh
