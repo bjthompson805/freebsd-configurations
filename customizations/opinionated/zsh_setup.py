@@ -18,7 +18,7 @@ export EDITOR=vim
 export PAGER=less
 export CLAUDE_CODE_SCROLL_SPEED=12
 
-alias ll='ls -laFo'
+alias ll='ls -l'
 
 HISTFILE=~/.zsh_history
 HISTSIZE=10000
