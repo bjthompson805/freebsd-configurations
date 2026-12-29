@@ -1,6 +1,7 @@
 # freebsd-configurations
 
-A terminal UI that walks through Hyprland/FreeBSD customizations one
+A terminal UI that walks through customizations for FreeBSD desktops
+running [eclipse-shell](https://github.com/bjthompson805/eclipse-shell) one
 screen at a time, so you can see exactly what the tool found and decide
 whether to apply it.
 
@@ -12,7 +13,8 @@ whether to apply it.
 
 Requires Python 3.10+ and a terminal (curses), nothing else.
 
-Customizations are grouped into three tiers, presented in order:
+Customizations are grouped into three tiers, presented in order (a tier
+with no customizations is skipped; Recommended currently has none):
 
 1. **Recommended** -- bug fixes and changes almost anyone would want.
 2. **Opinionated** -- changes the author likes, others might not.
@@ -42,8 +44,8 @@ was applied, already applied, skipped, or not applicable is printed to the
 terminal, and is also its own screen you can page back to before quitting.
 
 For every customization the tool first checks whether it's even relevant to
-your system (e.g. skips touchpad tweaks if you have no touchpad, or
-Ryoku-specific tweaks if Ryoku isn't installed) and whether it's already
+your system (e.g. skips kitty tweaks if you use another terminal, or fish
+tweaks if fish isn't installed) and whether it's already
 applied -- that result is what each screen shows. Any file a customization
 edits in place is backed up first, next to the original with a
 `.bak.<timestamp>` suffix.
@@ -87,4 +89,4 @@ CUSTOMIZATION = MyThing()
 
 It's picked up automatically -- nothing else needs to be registered or
 imported by hand. `customizations/util.py` has shared helpers for editing
-Hyprland's Lua config and backing up files before an in-place edit.
+kitty and shell config and backing up files before an in-place edit.

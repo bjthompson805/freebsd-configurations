@@ -47,7 +47,7 @@ class KittyDisableLigatures(Customization):
 
     def detect(self) -> Detection:
         if util.kitty_user_target() is None:
-            return Detection(Status.NOT_APPLICABLE, "no kitty config found (~/.config/kitty/kitty.conf)")
+            return Detection(Status.NOT_APPLICABLE, "kitty is not installed")
         text = util.kitty_effective_text()
         setting = self._current_setting(text)
 

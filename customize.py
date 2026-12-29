@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Interactive, generic Hyprland/FreeBSD customization tool.
+"""Interactive customization tool for FreeBSD desktops running eclipse-shell.
 
-A curses TUI that walks three tiers of customizations in order:
+A curses TUI that walks three tiers of customizations in order, skipping any
+tier that has none:
 
   1. Recommended        -- bug fixes and changes almost anyone would want
   2. Opinionated        -- changes the author likes, others might not
@@ -167,6 +168,8 @@ def build_pages() -> list:
     pages: list = []
     for pkg_name, tier_label, blurb in TIERS:
         items = load_tier(pkg_name)
+        if not items:
+            continue
         detected = [(c, c.detect()) for c in items]
         pages.append(TierPage(tier_label, blurb, len(detected)))
         for position, (customization, detection) in enumerate(detected, start=1):

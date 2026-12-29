@@ -102,7 +102,7 @@ class MimeappsEogImages(Customization):
         more = f" (+{len(wrong) - 5} more)" if len(wrong) > 5 else ""
         return (
             f"~/.config/mimeapps.list controls which app opens a file by "
-            "mimetype (e.g. what Ryoku's file manager launches on "
+            "mimetype (e.g. what your file manager launches on "
             "double-click, or `xdg-open`). It appears some image mimetypes "
             f"aren't mapped to Eye of Gnome yet: {sample}{more}. A common "
             "default here is a browser (e.g. Chrome), which opens images "

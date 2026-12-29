@@ -35,7 +35,7 @@ class KittyScrollSpeed(Customization):
 
     def detect(self) -> Detection:
         if util.kitty_user_target() is None:
-            return Detection(Status.NOT_APPLICABLE, "no kitty config found (~/.config/kitty/kitty.conf)")
+            return Detection(Status.NOT_APPLICABLE, "kitty is not installed")
         text = util.kitty_effective_text()
 
         if MARKER in text:
@@ -69,9 +69,7 @@ class KittyScrollSpeed(Customization):
             "touchpad):\n\n"
             f"{util.indent(f'wheel_scroll_multiplier {_fmt(new_wheel)}')}\n"
             f"{util.indent(f'touch_scroll_multiplier {_fmt(new_touch)}')}\n\n"
-            f"These are written to {util.kitty_user_target()}, which "
-            "kitty reads last, so they win over the shipped kitty.conf "
-            "and survive Ryoku updates.\n\n"
+            f"These are written to {util.kitty_user_target()}.\n\n"
             "Trade-off: scrolling becomes much more sensitive -- a light "
             "wheel flick or touchpad swipe will jump three times as far "
             "through scrollback as before."
