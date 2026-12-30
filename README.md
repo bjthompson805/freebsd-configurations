@@ -14,7 +14,7 @@ whether to apply it.
 Requires Python 3.10+ and a terminal (curses), nothing else.
 
 Customizations are grouped into three tiers, presented in order (a tier
-with no customizations is skipped; Recommended currently has none):
+with no customizations is skipped):
 
 1. **Recommended** -- bug fixes and changes almost anyone would want.
 2. **Opinionated** -- changes the author likes, others might not.
